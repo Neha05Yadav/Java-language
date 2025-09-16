@@ -1,0 +1,100 @@
+public class backtracking {
+    //N- Queens
+    public static void nQueens(char board[][], int row){
+
+        if(row == board.length){
+            printBoard(board);
+            return;
+        }
+        for(int j=0; j<board.length; j++){
+            board[row][j] = 'Q';
+            nQueens(board, row+1);
+            board[row][j] = '*';
+        }
+    }
+    public static void printBoard(char board[][]){
+        System.out.println("---------- chess board-------------");
+        for(int i=0; i<board.length; i++){
+            for(int j=0; j<board.length; j++){
+                System.out.println(board[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+
+    public static void main (String args[]){
+        int n = 2;
+        char board[][] = new char[n][n];
+        for(int i=0;i<n; i++){
+            for(int j=0; j<n; j++){
+                board[i][j] = '*';
+            }
+        }
+        nQueens(board, 0);
+
+    }
+    // find permutation
+
+    /*public static void findPermutation(String str, String ans){
+        if(str.length() == 0){
+            System.out.println(ans);
+            return;
+        }
+
+
+        for(int i=0; i<str.length(); i++){
+            char curr = str.charAt(i);
+            String Newstr = str.substring(0, i) + str.substring(i+1);
+            findPermutation(Newstr, ans+curr);
+        }
+    }
+    public static void main(String args[]){
+        String str = "Neha";
+        findPermutation(str, " ");
+
+    }*/
+    //find subsets
+    /*public static void findSubsets(String str, String ans, int i){         
+        if(i== str.length()){
+            System.out.println(ans);
+            return;
+        }
+
+        findSubsets(str, ans+str.charAt(i), i+1);
+        findSubsets(str, ans, i+1);
+
+
+    }
+    public static void main (String args[]){
+        String str = "bhupendra";
+        findSubsets(str, " ", 0);
+
+    }*/
+    /*public static void changeArr(int arr[], int i, int val){
+
+        if(i == arr.length){
+            printArr(arr);
+            return;
+
+        }
+        arr[i] = val;
+        changeArr(arr, i+1, val+1);
+        arr[i] = arr[i] - 2;
+    }
+
+    public static void  printArr(int arr[]){
+        for(int i=0; i<arr.length; i++){
+            System.out.println(arr[i]+" ");
+        }
+
+
+    }
+
+    public static void main(String args[]){
+        int arr[] = new int[5];
+        changeArr(arr, 0, 1);
+        printArr(arr);
+
+    }*/
+    
+}
